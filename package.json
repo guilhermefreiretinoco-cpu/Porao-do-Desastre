@@ -17,5 +17,9 @@
   "bugs": {
     "url": "https://github.com/<SEU_USUARIO>/porao-do-desastre/issues"
   },
-  "homepage": "https://github.com/<SEU_USUARIO>/porao-do-desastre#readme"
+  "homepage": "https://github.com/<SEU_USUARIO>/porao-do-desastre#readme",
+  "dependencies": {
+    "express": "^5.2.1",
+    "socket.io": "^4.8.3"
+  }
 }
