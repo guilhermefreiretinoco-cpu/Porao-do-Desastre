@@ -1,92 +1,26 @@
-/* Zerando as margens do navegador */
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-}
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+body { background-color: #0a0a0a; color: #e0e0e0; display: flex; justify-content: center; align-items: center; height: 100vh; overflow: hidden; }
+.screen { width: 100%; display: flex; justify-content: center; align-items: center; }
+.hidden { display: none !important; }
 
-/* Fundo profundo e letras claras */
-body {
-    background-color: #0a0a0a;
-    color: #e0e0e0;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    height: 100vh;
-}
+.login-box, .dashboard-box { background-color: #141414; padding: 40px; border: 1px solid #2a2a2a; border-radius: 8px; width: 100%; max-width: 400px; text-align: center; }
+.dashboard-box { max-width: 950px; display: flex; gap: 20px; text-align: left; }
 
-/* A Caixa Central Minimalista */
-.login-box {
-    background-color: #141414;
-    padding: 40px;
-    border: 1px solid #2a2a2a;
-    border-radius: 8px;
-    width: 100%;
-    max-width: 400px;
-    text-align: center;
-}
+input, textarea, select { width: 100%; padding: 10px; margin-bottom: 12px; background-color: #0a0a0a; border: 1px solid #333; color: #fff; border-radius: 4px; outline: none; }
+button { width: 100%; padding: 12px; background-color: #7e57c2; color: #fff; border: none; border-radius: 4px; font-weight: bold; cursor: pointer; transition: 0.3s; }
+button:hover { background-color: #6a46a6; }
 
-.login-box h1 {
-    color: #7e57c2; /* Roxo principal */
-    font-size: 24px;
-    margin-bottom: 8px;
-}
+#terminal-box { flex: 1; background-color: #0a0a0a; border: 1px solid #2a2a2a; border-radius: 8px; display: flex; flex-direction: column; padding: 15px; height: 450px; }
+#chat-mensagens { flex: 1; overflow-y: auto; margin-bottom: 10px; font-size: 14px; }
+.card { background-color: #0a0a0a; padding: 15px; border: 1px solid #333; border-radius: 4px; }
 
-.login-box p {
-    color: #888;
-    font-size: 14px;
-    margin-bottom: 24px;
-}
+/* MODAL */
+.modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0, 0, 0, 0.9); display: flex; justify-content: center; align-items: center; z-index: 1000; }
+.ficha-box { background-color: #141414; padding: 25px; border: 1px solid #7e57c2; border-radius: 8px; width: 98%; max-width: 1100px; position: relative; max-height: 95vh; overflow-y: auto; }
+.status-box { background: #0a0a0a; padding: 8px; border-radius: 8px; border: 1px solid #333; flex: 1; text-align: center; }
+.status-box input { font-size: 18px; font-weight: bold; margin: 5px 0 0 0; text-align: center; }
+.btn-fechar { position: absolute; top: 15px; right: 15px; width: auto; background: #d32f2f; padding: 5px 12px; }
 
-/* Campos de Texto Limpos */
-input {
-    width: 100%;
-    padding: 12px;
-    margin-bottom: 16px;
-    background-color: #0a0a0a;
-    border: 1px solid #333;
-    color: #fff;
-    border-radius: 4px;
-    outline: none;
-    transition: border 0.3s;
-}
-
-input:focus {
-    border-color: #1976d2; /* Azul de interação */
-}
-
-/* O Botão de Ação */
-button {
-    width: 100%;
-    padding: 12px;
-    background-color: #7e57c2;
-    color: #fff;
-    border: none;
-    border-radius: 4px;
-    font-size: 16px;
-    font-weight: bold;
-    cursor: pointer;
-    transition: background-color 0.3s;
-}
-
-button:hover {
-    background-color: #6a46a6;
-}/* --- TEXTOS E LINKS DE AUTENTICAÇÃO --- */
-.auth-footer {
-    margin-top: 16px;
-    font-size: 14px;
-    color: #888;
-}
-
-.link-destaque {
-    color: #7e57c2;
-    cursor: pointer;
-    text-decoration: underline;
-    transition: color 0.3s;
-}
-
-/* Efeito quando o mouse passa por cima */
-.link-destaque:hover {
-    color: #1976d2; 
-}
+.lista-dinamica { background: #0a0a0a; padding: 10px; border-radius: 8px; border: 1px solid #333; margin-bottom: 10px; min-height: 60px; overflow-y: auto; }
+.btn-secundario { background-color: #333; font-size: 12px; padding: 8px; }
+label { font-size: 11px; color: #888; display: block; margin-bottom: 4px; text-transform: uppercase; }
