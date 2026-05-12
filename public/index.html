@@ -9,44 +9,109 @@
 <body>
 
     <div id="auth-screen" class="screen active">
-        <div id="login-box" class="login-box">
+        <div class="login-box">
             <h1>O Porão está aberto.</h1>
-            <p>Identifique-se para entrar na mesa.</p>
-            <input type="email" id="email" placeholder="E-mail">
-            <input type="password" id="senha" placeholder="Palavra-chave">
+            <p>Identifique-se para entrar.</p>
+            <input type="email" placeholder="E-mail" autocomplete="off">
+            <input type="password" placeholder="Palavra-chave">
             <button id="btn-entrar">Entrar no Porão</button>
-            <p class="auth-footer">Sangue novo? <span id="abrir-registro" class="link-destaque">Forjar uma Chave</span></p>
-        </div>
-
-        <div id="register-box" class="login-box hidden">
-            <h1>O Pacto.</h1>
-            <p>Crie sua identidade para adentrar.</p>
-            <input type="text" id="novo-nome" placeholder="Nome/Apelido">
-            <input type="email" id="novo-email" placeholder="E-mail">
-            <input type="password" id="nova-senha" placeholder="Crie sua Palavra-chave">
-            <button id="btn-registrar">Assinar o Pacto</button>
-            <p class="auth-footer">Já possui a marca? <span id="abrir-login" class="link-destaque">Voltar para o Login</span></p>
+            <p class="auth-footer">Sangue novo? <span class="link-destaque">Forjar uma Chave</span></p>
         </div>
     </div>
 
-    <div id="dashboard-screen" class="screen hidden">
-        <div class="dashboard-box">
-            <div style="flex: 1;">
-                <h2 style="color: #7e57c2; margin-bottom: 20px;">Campanhas</h2>
-                <div class="card">
-                    <h3>O Fim de Tudo (F&M)</h3>
-                    <p style="color: #888; font-size: 14px; margin-bottom: 10px;">Você é o Mestre.</p>
-                    <button id="btn-mesa">Jogar</button>
-                    <button id="btn-abrir-ficha" style="margin-top: 10px; background-color: #333;">Abrir Ficha</button>
+    <div id="role-screen" class="screen hidden">
+        <div style="text-align: center; max-width: 600px;">
+            <h1 style="font-size: 2em; margin-bottom: 30px;">Escolha seu Destino</h1>
+            <div class="role-cards-container">
+                <div class="role-card" id="btn-role-mestre">
+                    <h2 style="color: #ffb300;">Mestre do Conhecimento</h2>
+                    <p>Crie campanhas e controle o mundo.</p>
+                </div>
+                <div class="role-card" id="btn-role-jogador">
+                    <h2 style="color: #1976d2;">Jogador / Agente</h2>
+                    <p>Forje heróis e viva a história.</p>
                 </div>
             </div>
+        </div>
+    </div>
 
-            <div id="terminal-box">
-                <h3 style="color: #1976d2; margin-bottom: 10px;">Terminal de Ações</h3>
+    <div id="master-dashboard" class="app-layout hidden">
+        <div class="sidebar">
+            <h2 style="color: #ffb300; margin-bottom: 30px;">Visão do Mestre</h2>
+            <ul class="menu-lateral">
+                <li class="active" data-target="mestre-campanhas">Minhas Campanhas</li>
+                <li data-target="mestre-personagens">Banco de NPCs</li>
+                <li data-target="mestre-config">Configurações</li>
+            </ul>
+            <button id="btn-voltar-mestre" style="margin-top: auto; background-color: #333;">Trocar Papel</button>
+        </div>
+        <div class="main-content">
+            <div id="mestre-campanhas" class="aba-painel active">
+                <h2>Suas Mesas Ativas</h2>
+                <button style="width: auto; padding: 10px 20px; background-color: #43a047; margin: 15px 0;">+ Forjar Nova Campanha</button>
+                <div class="card" style="max-width: 500px;">
+                    <h3>O Fim de Tudo (F&M)</h3>
+                    <button class="btn-entrar-mesa" style="margin-top: 10px;">Assumir o Trono</button>
+                </div>
+            </div>
+            <div id="mestre-personagens" class="aba-painel hidden"><h2>Banco de NPCs</h2></div>
+            <div id="mestre-config" class="aba-painel hidden">
+                <h2>Configurações</h2>
+                <label style="cursor: pointer;"><input type="checkbox"> Ativar Dado 3D</label>
+            </div>
+        </div>
+    </div>
+
+    <div id="player-dashboard" class="app-layout hidden">
+        <div class="sidebar">
+            <h2 style="color: #1976d2; margin-bottom: 30px;">Visão do Jogador</h2>
+            <ul class="menu-lateral">
+                <li class="active" data-target="jogador-personagens">Meus Agentes</li>
+                <li data-target="jogador-mesas">Mesas Conectadas</li>
+                <li data-target="jogador-config">Configurações</li>
+            </ul>
+            <button id="btn-voltar-jogador" style="margin-top: auto; background-color: #333;">Trocar Papel</button>
+        </div>
+        <div class="main-content">
+            <div id="jogador-personagens" class="aba-painel active">
+                <h2>Galeria de Heróis</h2>
+                <button style="width: auto; padding: 10px 20px; background-color: #1976d2; margin: 15px 0;">+ Forjar Novo Personagem</button>
+                <div class="card" style="max-width: 500px; display: flex; justify-content: space-between; align-items: center;">
+                    <div><h3 style="color: #7e57c2;">Kael, o Sombrio</h3></div>
+                    <button id="btn-abrir-ficha-lobby" style="width: auto; padding: 5px 15px; background: #333;">Ver Ficha</button>
+                </div>
+            </div>
+            <div id="jogador-mesas" class="aba-painel hidden">
+                <h2>Convites e Campanhas</h2>
+                <div class="card" style="max-width: 500px;">
+                    <h3>O Fim de Tudo</h3><button class="btn-entrar-mesa" style="margin-top: 10px;">Entrar na Mesa Virtual</button>
+                </div>
+            </div>
+            <div id="jogador-config" class="aba-painel hidden">
+                <h2>Preferências</h2>
+                <label style="cursor: pointer;"><input type="checkbox"> Ativar Dado 3D</label>
+            </div>
+        </div>
+    </div>
+
+    <div id="vtt-screen" class="app-layout hidden">
+        <div class="sidebar" style="width: 250px;">
+            <h2 style="color: #7e57c2; margin-bottom: 20px;">Mesa Ativa</h2>
+            <button id="btn-abrir-ficha-mesa" style="margin-bottom: 20px;">Abrir Ficha de Personagem</button>
+            <button id="btn-sair-mesa" style="margin-top: auto; background-color: #d32f2f;">Sair da Mesa</button>
+        </div>
+        <div class="main-content" style="padding: 20px; display: flex; flex-direction: column;">
+            <div id="terminal-box" style="flex: 1; height: auto;">
+                <h3 style="color: #1976d2; margin-bottom: 10px;">Chat & Rolagens</h3>
                 <div id="chat-mensagens"></div>
                 <div style="display: flex; gap: 10px;">
-                    <input type="text" id="chat-input" placeholder="Mensagem ou /roll 2d20">
-                    <button id="btn-enviar" style="width: auto; padding: 0 15px;">Enviar</button>
+                    <select id="roll-mode" style="width: auto; padding: 0 10px; font-size: 14px; background: #141414; border: 1px solid #333; color: #fff; cursor: pointer;">
+                        <option value="">Normal</option>
+                        <option value=" adv" style="color: #43a047;">Vantagem (+)</option>
+                        <option value=" dis" style="color: #d32f2f;">Desvantagem (-)</option>
+                    </select>
+                    <input type="text" id="chat-input" placeholder="Mensagem ou /roll 1d20+5">
+                    <button id="btn-enviar" style="width: auto; padding: 0 20px;">Enviar</button>
                 </div>
             </div>
         </div>
@@ -55,31 +120,61 @@
     <div id="modal-ficha" class="modal-overlay hidden">
         <div class="ficha-box">
             <button id="btn-fechar-ficha" class="btn-fechar">X</button>
-            <h2 style="color: #7e57c2; border-bottom: 1px solid #333; padding-bottom: 10px; margin-bottom: 20px;">Ficha de Personagem</h2>
+            <h2 class="ficha-header">Ficha de Personagem</h2>
             
-            <div style="display: flex; gap: 15px; margin-bottom: 15px;">
-                <div style="flex: 2;"><label>Nome</label><input type="text" id="ficha-nome"></div>
-                <div style="flex: 1;"><label>Classe</label><input type="text" id="ficha-classe"></div>
+            <div class="ficha-tabs">
+                <button class="tab-btn active" data-target="aba-perfil">1. Perfil & Status</button>
+                <button class="tab-btn" data-target="aba-combate">2. Ação & Combate</button>
+                <button class="tab-btn" data-target="aba-magia">3. Magia & Inventário</button>
             </div>
 
-            <div style="display: flex; gap: 10px; margin-bottom: 15px;">
-                <div class="status-box"><h3 style="color: #d32f2f;">❤️ HP</h3><input type="number" id="ficha-hp" value="20"></div>
-                <div class="status-box"><h3 style="color: #1976d2;">🔵 Mana</h3><input type="number" id="ficha-mana" value="10"></div>
-                <div class="status-box"><h3 style="color: #43a047;">🧠 SAN</h3><input type="number" id="ficha-sanidade" value="100"></div>
-                <div class="status-box"><h3 style="color: #e0e0e0;">🛡️ DEF</h3><input type="number" id="ficha-defesa" value="10"></div>
+            <div id="aba-perfil" class="aba-conteudo active">
+                <div class="grid-inputs">
+                    <div><label>Personagem</label><input type="text"></div>
+                    <div><label>Jogador</label><input type="text"></div>
+                    <div><label>Raça</label><input type="text"></div>
+                    <div><label>Classe</label><input type="text"></div>
+                    <div><label>Antecedente</label><input type="text"></div>
+                    <div><label>Características</label><input type="text"></div>
+                </div>
+                <div class="grid-inputs" style="grid-template-columns: repeat(4, 1fr); margin-top: 10px;">
+                    <div><label>Nível</label><input type="number" value="1"></div>
+                    <div><label>Grau</label><input type="text"></div>
+                    <div><label>Proficiência</label><input type="number" value="2"></div>
+                    <div><label>Técnica</label><input type="text"></div>
+                    <div><label>Treinamento</label><input type="text"></div>
+                    <div><label>Atenção</label><input type="number" value="10"></div>
+                    <div><label>Iniciativa</label><input type="number" value="0"></div>
+                    <div><label>Deslocamento</label><input type="text"></div>
+                </div>
+                <div style="display: flex; gap: 10px; margin-top: 15px;">
+                    <div class="status-box"><h3 style="color: #d32f2f;">❤️ HP (Atual/Máx|Temp)</h3><div style="display: flex; gap: 5px; justify-content: center;"><input type="number" value="20"><input type="number" value="20"><input type="number" value="0" style="color: #ffb300;"></div></div>
+                    <div class="status-box"><h3 style="color: #e0e0e0;">🛡️ CA (Base|Temp)</h3><div style="display: flex; gap: 5px; justify-content: center;"><input type="number" value="10"><input type="number" value="0" style="color: #1976d2;"></div></div>
+                </div>
             </div>
 
-            <div style="display: flex; gap: 20px; margin-bottom: 15px;">
-                <div style="flex: 1;"><label>Atributos</label><div id="atributos-container" class="lista-dinamica"></div><button id="btn-add-atributo" class="btn-secundario">+ Atributo</button></div>
-                <div style="flex: 2;"><label>Perícias</label><div id="pericias-container" class="lista-dinamica"></div><button id="btn-add-pericia" class="btn-secundario">+ Perícia</button></div>
+            <div id="aba-combate" class="aba-conteudo hidden">
+                <div style="display: flex; gap: 20px;">
+                    <div style="flex: 1;"><label>Atributos Principais</label><div id="atributos-container" class="lista-dinamica" style="max-height: 200px;"></div><button id="btn-add-atributo" class="btn-secundario">+ Atributo</button></div>
+                    <div style="flex: 2;"><label>Perícias</label><div id="pericias-container" class="lista-dinamica" style="max-height: 200px;"></div><button id="btn-add-pericia" class="btn-secundario">+ Perícia</button></div>
+                </div>
+                <div style="margin-top: 15px;"><label>Ataques e Armas</label><div id="ataques-container" class="lista-dinamica" style="max-height: 200px;"></div><button id="btn-add-ataque" class="btn-secundario">+ Ataque</button></div>
             </div>
 
-            <div style="display: flex; gap: 15px;">
-                <div style="flex: 1.5;"><label>Habilidades / Magias (D&D Style)</label><div id="habilidades-container" class="lista-dinamica" style="max-height: 250px;"></div><button id="btn-add-habilidade" class="btn-secundario">+ Nova Magia</button></div>
-                <div style="flex: 1.2;"><label>Ataques (F&M Style)</label><div id="ataques-container" class="lista-dinamica" style="max-height: 250px;"></div><button id="btn-add-ataque" class="btn-secundario">+ Novo Ataque</button></div>
-                <div style="flex: 1;"><label>Inventário</label><div id="inventario-container" class="lista-dinamica" style="max-height: 250px;"></div><button id="btn-add-item" class="btn-secundario">+ Novo Item</button></div>
+            <div id="aba-magia" class="aba-conteudo hidden">
+                <div style="display: flex; gap: 15px;">
+                    <div style="flex: 1.5;"><label>Habilidades / Magias</label><div id="habilidades-container" class="lista-dinamica" style="max-height: 400px;"></div><button id="btn-add-habilidade" class="btn-secundario">+ Magia / Habilidade</button></div>
+                    <div style="flex: 1;"><label>Inventário Geral</label><div id="inventario-container" class="lista-dinamica" style="max-height: 400px;"></div><button id="btn-add-item" class="btn-secundario">+ Item</button></div>
+                </div>
             </div>
         </div>
+    </div>
+
+    <div id="efeito-sucesso" class="crit-overlay hidden crit-sucesso">
+        <h1>🌟 SUCESSO EXTREMO! 🌟</h1>
+    </div>
+    <div id="efeito-desastre" class="crit-overlay hidden crit-desastre">
+        <h1>☠️ DESASTRE CRÍTICO! ☠️</h1>
     </div>
 
     <script src="/socket.io/socket.io.js"></script>

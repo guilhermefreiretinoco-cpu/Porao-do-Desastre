@@ -1,26 +1,65 @@
 * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
-body { background-color: #0a0a0a; color: #e0e0e0; display: flex; justify-content: center; align-items: center; height: 100vh; overflow: hidden; }
-.screen { width: 100%; display: flex; justify-content: center; align-items: center; }
+body { background-color: #0a0a0a; color: #e0e0e0; overflow: hidden; }
+
+.screen { width: 100vw; height: 100vh; display: flex; justify-content: center; align-items: center; }
 .hidden { display: none !important; }
 
-.login-box, .dashboard-box { background-color: #141414; padding: 40px; border: 1px solid #2a2a2a; border-radius: 8px; width: 100%; max-width: 400px; text-align: center; }
-.dashboard-box { max-width: 950px; display: flex; gap: 20px; text-align: left; }
+/* TELAS DE LOGIN & ENCRUZILHADA */
+.login-box { background-color: #141414; padding: 40px; border: 1px solid #2a2a2a; border-radius: 8px; width: 100%; max-width: 400px; text-align: center; }
+h1 { color: #7e57c2; margin-bottom: 8px; }
 
 input, textarea, select { width: 100%; padding: 10px; margin-bottom: 12px; background-color: #0a0a0a; border: 1px solid #333; color: #fff; border-radius: 4px; outline: none; }
 button { width: 100%; padding: 12px; background-color: #7e57c2; color: #fff; border: none; border-radius: 4px; font-weight: bold; cursor: pointer; transition: 0.3s; }
 button:hover { background-color: #6a46a6; }
+.auth-footer { margin-top: 16px; font-size: 14px; color: #888; }
+.link-destaque { color: #7e57c2; cursor: pointer; text-decoration: underline; }
 
-#terminal-box { flex: 1; background-color: #0a0a0a; border: 1px solid #2a2a2a; border-radius: 8px; display: flex; flex-direction: column; padding: 15px; height: 450px; }
+.role-cards-container { display: flex; gap: 20px; justify-content: center; margin-top: 20px; }
+.role-card { background-color: #141414; border: 2px solid #2a2a2a; border-radius: 8px; padding: 40px; cursor: pointer; transition: 0.3s; flex: 1; }
+.role-card:hover { border-color: #7e57c2; transform: translateY(-5px); }
+.role-card p { color: #888; margin-top: 10px; }
+
+/* LAYOUT DE DASHBOARD & VTT */
+.app-layout { display: flex; width: 100vw; height: 100vh; }
+.sidebar { width: 280px; background-color: #141414; border-right: 1px solid #2a2a2a; padding: 25px; display: flex; flex-direction: column; }
+.main-content { flex: 1; padding: 40px; overflow-y: auto; background-color: #0a0a0a; }
+
+.menu-lateral { list-style: none; }
+.menu-lateral li { padding: 12px 15px; margin-bottom: 5px; color: #888; cursor: pointer; border-radius: 4px; transition: 0.2s; font-weight: bold; }
+.menu-lateral li:hover { background-color: #1a1a1a; color: #fff; }
+.menu-lateral li.active { background-color: #7e57c2; color: #fff; }
+
+.card { background-color: #141414; padding: 20px; border: 1px solid #333; border-radius: 8px; }
+
+#terminal-box { background-color: #141414; border: 1px solid #2a2a2a; border-radius: 8px; display: flex; flex-direction: column; padding: 15px; }
 #chat-mensagens { flex: 1; overflow-y: auto; margin-bottom: 10px; font-size: 14px; }
-.card { background-color: #0a0a0a; padding: 15px; border: 1px solid #333; border-radius: 4px; }
 
-/* MODAL */
-.modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-color: rgba(0, 0, 0, 0.9); display: flex; justify-content: center; align-items: center; z-index: 1000; }
-.ficha-box { background-color: #141414; padding: 25px; border: 1px solid #7e57c2; border-radius: 8px; width: 98%; max-width: 1100px; position: relative; max-height: 95vh; overflow-y: auto; }
-.status-box { background: #0a0a0a; padding: 8px; border-radius: 8px; border: 1px solid #333; flex: 1; text-align: center; }
-.status-box input { font-size: 18px; font-weight: bold; margin: 5px 0 0 0; text-align: center; }
+/* MODAL FICHA ARRASTÁVEL */
+.modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1000; }
+.ficha-box { background-color: #141414; padding: 25px; border: 1px solid #7e57c2; border-radius: 8px; width: 98%; max-width: 1000px; position: absolute; top: 30px; left: 50px; max-height: 90vh; pointer-events: auto; box-shadow: 0 10px 40px rgba(0,0,0,0.9); display: flex; flex-direction: column; }
+.ficha-header { color: #7e57c2; padding-bottom: 10px; margin-bottom: 10px; cursor: grab; }
 .btn-fechar { position: absolute; top: 15px; right: 15px; width: auto; background: #d32f2f; padding: 5px 12px; }
 
+.ficha-tabs { display: flex; gap: 10px; border-bottom: 1px solid #333; margin-bottom: 15px; }
+.tab-btn { flex: 1; background-color: transparent; border: none; border-bottom: 3px solid transparent; color: #888; border-radius: 0; padding: 10px; font-size: 14px; }
+.tab-btn:hover { background-color: #1a1a1a; color: #fff; }
+.tab-btn.active { color: #7e57c2; border-bottom: 3px solid #7e57c2; background-color: #1a1a1a; }
+.aba-conteudo { overflow-y: auto; padding-right: 5px; flex: 1; }
+
+.grid-inputs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.grid-inputs input { margin-bottom: 0; font-size: 13px; }
+.status-box { background: #0a0a0a; padding: 10px; border-radius: 8px; border: 1px solid #333; flex: 1; text-align: center; }
+.status-box input { font-size: 16px; font-weight: bold; margin: 0; text-align: center; width: 60px; padding: 5px; }
 .lista-dinamica { background: #0a0a0a; padding: 10px; border-radius: 8px; border: 1px solid #333; margin-bottom: 10px; min-height: 60px; overflow-y: auto; }
 .btn-secundario { background-color: #333; font-size: 12px; padding: 8px; }
 label { font-size: 11px; color: #888; display: block; margin-bottom: 4px; text-transform: uppercase; }
+
+/* EFEITOS DE DADOS EXTREMOS (CRIT / DESASTRE) */
+.crit-overlay { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 9999; display: flex; justify-content: center; align-items: center; }
+.crit-sucesso { background: radial-gradient(circle, rgba(255,215,0,0.3) 0%, rgba(0,0,0,0) 70%); }
+.crit-sucesso h1 { font-size: 5rem; color: #ffd700; text-transform: uppercase; text-shadow: 0 0 20px #ff8c00, 0 0 40px #fff; animation: popIn 1s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; }
+.crit-desastre { background: radial-gradient(circle, rgba(139,0,0,0.5) 0%, rgba(0,0,0,0) 80%); }
+.crit-desastre h1 { font-size: 5rem; color: #ff0000; text-transform: uppercase; text-shadow: 0 0 20px #8b0000, 0 0 40px #000; animation: shake 0.5s ease-in-out infinite; }
+
+@keyframes popIn { 0% { transform: scale(0) translateY(100px); opacity: 0; } 50% { transform: scale(1.2) translateY(0px); opacity: 1; } 100% { transform: scale(1) translateY(-50px); opacity: 0; } }
+@keyframes shake { 0% { transform: translate(2px, 1px) rotate(0deg); } 20% { transform: translate(-3px, 0px) rotate(1deg); } 40% { transform: translate(1px, -1px) rotate(1deg); } 60% { transform: translate(-3px, 1px) rotate(0deg); } 80% { transform: translate(-1px, -1px) rotate(1deg); } 100% { transform: translate(1px, -2px) rotate(-1deg); } }
